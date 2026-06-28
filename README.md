@@ -1,4 +1,4 @@
-# DuctRoughnessApp - Pancreatic Duct Surface Roughness Analyser
+# RoughnessAnalysisApp - Pancreatic Duct Surface Roughness Analyser
 
 A MATLAB GUI for analysing surface roughness of 3D pancreatic duct models from segmented NRRD files.
 
