@@ -139,7 +139,110 @@ The app expects `.seg.nrrd` files (NRRD format with segmentation labels). The fi
 - ROI selection tools work on the visible surface only - they cannot select hidden/back-facing triangles
 - The "Eraser" tool only removes faces that were previously added with the Paint tool (or other ROI tools) - it does not erase from the underlying mesh
 
-## Troubleshooting
+Here are the updated features broken down into **separate tables** for better readability in your GitHub README:
+
+---
+
+## Updated Features
+
+### 1. Automated ROI Tools
+
+| Feature | Description |
+|---------|-------------|
+| **Roughest Patch** | Automatically finds the patch with the highest mean deviation |
+| **Smoothest Patch** | Automatically finds the patch with the lowest mean deviation |
+| **Systematic Spatial Sampling** | Distributes multiple ROIs across the surface for reproducibility checks |
+| **3D Surface Distance Measurement** | Tool size stays constant regardless of zoom or viewing angle |
+
+---
+
+### 2. ROI Interaction
+
+| Feature | Description |
+|---------|-------------|
+| **Persistent Selection** | Selections are retained between operations for easy refinement |
+| **Vertex Count Display** | Shows the number of vertices in the current selection |
+| **Heatmap of Selection** | Restricts roughness colouring to only the selected region |
+| **Show Full Mesh** | Restores the full surface view |
+| **Analyse ROI** | Computes all seven roughness parameters for the selected region only |
+
+---
+
+### 3. Visualisation Improvements
+
+| Feature | Description |
+|---------|-------------|
+| **Fixed 0–25 µm Colour Scale** | All roughness heatmaps use the same scale for consistent cross-specimen comparison |
+| **White Background** | Statistical and profile plots use white background with black axis text |
+| **Consistent Figure Export** | Figures exported at fixed pixel dimension independent of screen size |
+
+---
+
+### 4. Surface Metrics
+
+| Feature | Description |
+|---------|-------------|
+| **Surface Area in mm²** | Proper voxel conversion using (0.0056419)² |
+| **Two Independent Volume Estimates** | Volume via label map and closed surface integration |
+| **Laplacian Smoothing** | 8 iterations empirically selected for optimal reference surface |
+
+---
+
+### 5. Export
+
+| Feature | Description |
+|---------|-------------|
+| **CSV Export** | All metrics saved to CSV file with one click |
+| **Reproducible Parameters** | All settings saved for consistency across sessions |
+
+---
+
+### 6. Core Roughness Parameters
+
+| Parameter | Description |
+|-----------|-------------|
+| **Ra** | Arithmetic average roughness (µm) |
+| **Rq** | Root mean square roughness (µm) |
+| **Rmax** | Maximum roughness (peak-to-valley) (µm) |
+| **Rt** | Total roughness (max peak + max valley) (µm) |
+| **Rp** | Maximum peak height (µm) |
+| **Rv** | Maximum valley depth (µm) |
+| **Rsk** | Skewness of roughness distribution |
+| **Rku** | Kurtosis of roughness distribution |
+| **SV (mm⁻¹)** | Surface-to-volume ratio |
+| **R Index** | Roughness index (area increase due to roughness) |
+| **Area (mm²)** | Surface area |
+| **Vol (mm³)** | Volume |
+| **Asm (mm²)** | Smooth surface area |
+| **Voxels** | Number of voxels in the segmented region |
+
+---
+
+### 7. Visualisation Tabs
+
+| Tab | Description |
+|-----|-------------|
+| **3D Model** | View the extracted 3D surface mesh with full rotation, pan, and zoom |
+| **3D Heatmap** | Surface colour-coded by roughness on a fixed 0–25 µm scale |
+| **Statistics** | Histogram of roughness distribution with Ra, Rq, Rmax reference lines |
+| **Profile** | Roughness along principal duct axis showing local Ra and Rq variation |
+| **Heightmaps** | Orthogonal depth projections (XY, XZ, YZ) with height encoded by colour |
+
+---
+
+### 8. ROI Selection Tools
+
+| Tool | Icon | Usage |
+|------|------|-------|
+| **Paint** | ● | Click and drag on the surface (adjustable brush size XS-XL) |
+| **Eraser** | ✂ | Click and drag to remove from selection |
+| **Rectangle** | ▭ | Click two opposite corners directly on the surface |
+| **Polygon** | ⬠ | Click multiple points, then press "Finish Shape" to close |
+| **Circle** | ◯ | Click centre, then click a point on the desired edge to set radius |
+
+---
+
+### 9. Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
@@ -148,10 +251,16 @@ The app expects `.seg.nrrd` files (NRRD format with segmentation labels). The fi
 | No file loaded | Click "+ Add .seg.nrrd File" to select a file |
 | Slow processing | Reduce smoothing iterations or check voxel size |
 
+
 ## Authors
 
-- **Hafizur Rahman Chowdhury** - Tampere University
-- **Supervisor:** Aino Reunamo
+Hafizur Rahman Chowdhury — Tampere University
+Supervisor: Prof. Jari Hyttinen
+Co-Supervisors: Aino Reunamo, Reea Ahola
+Examiners: Markus Hannula, Prof. Jari Hyttinen
+Clinical Collaborator: Lasse Nieminen (Tampere University Hospital / FIMLAB)
+
+This work was carried out as a joint project between the Computational Biophysics and Imaging Group at Tampere University and Tampere University Hospital (TAUH).
 
 ## License
 
