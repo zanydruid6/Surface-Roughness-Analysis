@@ -1,267 +1,90 @@
-# RoughnessAnalysisApp - Pancreatic Duct Surface Roughness Analyser
+<p align="center">
+  <img src="cover.png" alt="Surface Roughness Analysis cover" width="100%">
+</p>
 
-A MATLAB GUI for analysing surface roughness of 3D pancreatic duct models from segmented NRRD files.
+<h1 align="center">Surface Roughness Analysis</h1>
+
+<p align="center">
+![Language](https://img.shields.io/badge/Language-MATLAB-orange)
+![GitHub stars](https://img.shields.io/github/stars/zanydruid6/Surface-Roughness-Analysis?style=social)
+![GitHub forks](https://img.shields.io/github/forks/zanydruid6/Surface-Roughness-Analysis?style=social)
+![Last commit](https://img.shields.io/github/last-commit/zanydruid6/Surface-Roughness-Analysis)
+</p>
+
+<p align="center">
+  <strong>By Hafizur Rahman Chowdhury</strong> &middot; <a href="https://github.com/zanydruid6/Surface-Roughness-Analysis">github.com/zanydruid6/Surface-Roughness-Analysis</a>
+</p>
+
+---
+
+## Overview
+
+**RoughnessAnalysisApp**, a MATLAB GUI for analysing surface roughness of 3D pancreatic duct models from segmented NRRD files (`.seg.nrrd`, as produced from 3D Slicer segmentations).
+
+The app extracts the largest connected component, generates a 3D mesh, applies Laplacian smoothing, and computes roughness as deviation from the smoothed reference surface, with results shown across interactive visualisation tabs and exportable to CSV.
 
 ## Features
 
-- **3D Surface Visualisation** - Interactive rotatable 3D view of the duct model
-- **Roughness Analysis** - Computes standard roughness parameters (Ra, Rq, Rmax, Rt, Rp, Rv, Rsk, Rku)
-- **Surface Metrics** - Area, volume, surface-to-volume ratio, and roughness index
-- **Interactive ROI Selection** - Multiple tools for selecting regions of interest:
-  - Paint brush (adjustable size)
-  - Eraser tool
-  - Rectangle selection
-  - Polygon selection (click points, then Finish Shape)
-  - Circle selection
-- **Multiple Visualisation Tabs**:
-  - 3D Model
-  - 3D Heatmap (roughness colour-coded)
-  - Statistics histogram
-  - Roughness profile along principal axis
-  - Heightmaps (XY, XZ, YZ projections)
-- **CSV Export** - Save all metrics to a CSV file
+- **Roughness parameters:** Ra, Rq, Rmax, Rt, Rp, Rv, Rsk, and Rku
+- **Surface metrics:** area, volume, surface-to-volume ratio, and roughness index
+- **Interactive ROI selection:** paint brush, eraser, rectangle, polygon, and circle tools, plus automated roughest / smoothest patch finding and systematic spatial sampling
+- **Visualisation tabs:** 3D model, roughness heatmap on a fixed 0 to 25 micrometre colour scale, statistics histogram, roughness profile along the principal axis, and XY / XZ / YZ heightmaps
+- **CSV export** of all metrics, with settings saved for reproducibility
+- Sparse Laplacian smoothing (8 iterations by default) for efficient processing of large meshes, in physical units from voxel spacing
 
-## Requirements
+## Tech Stack
 
-- MATLAB R2020b or later
-- Image Processing Toolbox
-- (Optional) Parallel Computing Toolbox for faster processing
+| Area | Tools |
+|---|---|
+| Language | MATLAB (R2020b or later) |
+| Toolboxes | Image Processing Toolbox; Parallel Computing Toolbox optional |
+| Input | Segmented `.seg.nrrd` files with labelled regions |
+| Key files | `DuctRoughnessApp.m`, `RoughnessAnalysisApp.m` |
 
-## Installation
+## Output Parameters
 
-1. Clone or download this repository
-2. Open MATLAB and navigate to the folder containing `DuctRoughnessApp.m`
-3. Run the app:
+| Parameter | Description |
+|---|---|
+| Ra | Arithmetic average roughness (micrometres) |
+| Rq | Root mean square roughness (micrometres) |
+| Rmax | Maximum roughness peak height (micrometres) |
+| Rt | Total roughness, max peak plus max valley (micrometres) |
+| Rp / Rv | Maximum peak height / maximum valley depth (micrometres) |
+| Rsk / Rku | Skewness / kurtosis of the roughness distribution |
+| Area / Vol | Surface area (mm2) / volume (mm3) |
+| R index | Roughness index (area increase due to roughness) |
+
+Original project credits: Hafizur Rahman Chowdhury, Tampere University; supervisor Prof. Jari Hyttinen; co-supervisors Aino Reunamo and Reea Ahola; examiners Markus Hannula and Prof. Jari Hyttinen; clinical collaborator Lasse Nieminen (Tampere University Hospital / FIMLAB). Joint project of the Computational Biophysics and Imaging Group at Tampere University and Tampere University Hospital (TAUH).
+
+## How to Run
+
+```bash
+git clone https://github.com/zanydruid6/Surface-Roughness-Analysis.git
+```
+
+1. Open MATLAB and navigate to the cloned folder.
+2. Run the app:
 
 ```matlab
 DuctRoughnessApp
 ```
 
-## Quick Start Guide
+3. Click **+ Add .seg.nrrd File** and select a segmented NRRD file.
+4. Check the settings (segment label, fallback voxel size, smoothing iterations, heatmap colour, output folder).
+5. Click **Run Full Analysis**, explore the tabs, optionally select and analyse an ROI, then **Save CSV**.
 
-### 1. Load Data
-- Click **"+ Add .seg.nrrd File"** 
-- Select your segmented NRRD file (typically contains labelled regions of the pancreatic duct)
+## Repository Contents
 
-### 2. Configure Settings
-| Setting | Description |
-|---------|-------------|
-| **Segment label** | Which label number in the NRRD to analyse (default: 1) |
-| **Voxel size (fallback)** | Voxel dimensions in mm if not present in file (default: 0.018) |
-| **Smoothing iterations** | Number of Laplacian smoothing passes (default: 8) |
-| **Heatmap colour** | Colour map for the roughness heatmap (jet, turbo, parula, hot, cool) |
-| **Output folder** | Where to save CSV results |
+- `DuctRoughnessApp.m` - main GUI application
+- `RoughnessAnalysisApp.m` - roughness analysis app
+- `README.md` - project documentation
 
-### 3. Run Full Analysis
-- Click **"▶ Run Full Analysis"** 
-- The app will:
-  - Read and preprocess the NRRD volume
-  - Extract the largest connected component
-  - Generate a 3D mesh
-  - Apply Laplacian smoothing
-  - Compute roughness as deviation from smoothed surface
-  - Display results across all tabs
+## Author
 
-### 4. ROI Analysis (Select Region of Interest)
+**Hafizur Rahman Chowdhury**
+Medical Physics and Biomedical Instrumentation, Tampere University
+GitHub: [@zanydruid6](https://github.com/zanydruid6)
 
-Click **"◈ Select ROI (4 points)"** to open the ROI selection window.
+## Disclaimer
 
-#### Tools Available:
-
-| Tool | Icon | Usage |
-|------|------|-------|
-| **Paint** | ● | Click and drag on the surface to paint a selection. Adjust brush size (XS-XL) using the slider. |
-| **Eraser** | ✂ | Click and drag to remove from the selection. |
-| **Rectangle** | ▭ | Click two opposite corners directly on the surface. |
-| **Polygon** | ⬠ | Click multiple points around the region, then press "Finish Shape" to close. |
-| **Circle** | ◯ | Click centre, then click a point on the desired edge to set radius. |
-
-After selecting your ROI, press **"✔ Analyse ROI"** - the app will recompute all metrics for the selected region.
-
-### 5. Export Results
-- Click **"Save CSV"** to save all metrics to `roughness.csv` in the output folder
-
-## Output Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| **Ra** | Arithmetic average roughness (µm) |
-| **Rq** | Root mean square roughness (µm) |
-| **Rmax** | Maximum roughness peak height (µm) |
-| **Rt** | Total roughness (max peak + max valley) (µm) |
-| **Rp** | Maximum peak height (µm) |
-| **Rv** | Maximum valley depth (µm) |
-| **Rsk** | Skewness of roughness distribution |
-| **Rku** | Kurtosis of roughness distribution |
-| **SV mm⁻¹** | Surface-to-volume ratio |
-| **R index** | Roughness index (area increase due to roughness) |
-| **Area mm²** | Surface area (mm²) |
-| **Vol mm³** | Volume (mm³) |
-| **Asm mm²** | Smooth surface area (mm²) |
-| **Voxels** | Number of voxels in the segmented region |
-
-## Visualisation Tabs
-
-### 3D Model
-- View the extracted 3D surface mesh
-- Rotate, pan, and zoom freely
-
-### 3D Heatmap
-- Surface colour-coded by roughness
-- Higher roughness shown in warmer colours
-- ROI selection is highlighted (if active)
-
-### Statistics
-- Histogram of roughness distribution
-- Shows Ra, Rq, Rmax as reference lines
-- Displays Rsk and Rku values
-
-### Profile
-- Roughness along the principal axis of the duct
-- Shows local Ra and Rq variation
-- Global values shown as reference lines
-
-### Heightmaps
-- Three orthogonal projections:
-  - **XY** - Top-down view (Z depth)
-  - **XZ** - Front view (Y depth)
-  - **YZ** - Side view (X depth)
-- Height encoded by colour
-
-## File Format
-
-The app expects `.seg.nrrd` files (NRRD format with segmentation labels). The file should contain a 3D volume where different labels represent different anatomical structures. The specified segment label is extracted and analysed.
-
-## Notes
-
-- The app uses sparse Laplacian smoothing for efficient processing of large meshes
-- All calculations are performed in physical units (mm) based on voxel spacings
-- ROI selection tools work on the visible surface only - they cannot select hidden/back-facing triangles
-- The "Eraser" tool only removes faces that were previously added with the Paint tool (or other ROI tools) - it does not erase from the underlying mesh
-
-Here are the updated features broken down into **separate tables** for better readability in your GitHub README:
-
----
-
-## Updated Features
-
-### 1. Automated ROI Tools
-
-| Feature | Description |
-|---------|-------------|
-| **Roughest Patch** | Automatically finds the patch with the highest mean deviation |
-| **Smoothest Patch** | Automatically finds the patch with the lowest mean deviation |
-| **Systematic Spatial Sampling** | Distributes multiple ROIs across the surface for reproducibility checks |
-| **3D Surface Distance Measurement** | Tool size stays constant regardless of zoom or viewing angle |
-
----
-
-### 2. ROI Interaction
-
-| Feature | Description |
-|---------|-------------|
-| **Persistent Selection** | Selections are retained between operations for easy refinement |
-| **Vertex Count Display** | Shows the number of vertices in the current selection |
-| **Heatmap of Selection** | Restricts roughness colouring to only the selected region |
-| **Show Full Mesh** | Restores the full surface view |
-| **Analyse ROI** | Computes all seven roughness parameters for the selected region only |
-
----
-
-### 3. Visualisation Improvements
-
-| Feature | Description |
-|---------|-------------|
-| **Fixed 0–25 µm Colour Scale** | All roughness heatmaps use the same scale for consistent cross-specimen comparison |
-| **White Background** | Statistical and profile plots use white background with black axis text |
-| **Consistent Figure Export** | Figures exported at fixed pixel dimension independent of screen size |
-
----
-
-### 4. Surface Metrics
-
-| Feature | Description |
-|---------|-------------|
-| **Surface Area in mm²** | Proper voxel conversion using (0.0056419)² |
-| **Two Independent Volume Estimates** | Volume via label map and closed surface integration |
-| **Laplacian Smoothing** | 8 iterations empirically selected for optimal reference surface |
-
----
-
-### 5. Export
-
-| Feature | Description |
-|---------|-------------|
-| **CSV Export** | All metrics saved to CSV file with one click |
-| **Reproducible Parameters** | All settings saved for consistency across sessions |
-
----
-
-### 6. Core Roughness Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| **Ra** | Arithmetic average roughness (µm) |
-| **Rq** | Root mean square roughness (µm) |
-| **Rmax** | Maximum roughness (peak-to-valley) (µm) |
-| **Rt** | Total roughness (max peak + max valley) (µm) |
-| **Rp** | Maximum peak height (µm) |
-| **Rv** | Maximum valley depth (µm) |
-| **Rsk** | Skewness of roughness distribution |
-| **Rku** | Kurtosis of roughness distribution |
-| **SV (mm⁻¹)** | Surface-to-volume ratio |
-| **R Index** | Roughness index (area increase due to roughness) |
-| **Area (mm²)** | Surface area |
-| **Vol (mm³)** | Volume |
-| **Asm (mm²)** | Smooth surface area |
-| **Voxels** | Number of voxels in the segmented region |
-
----
-
-### 7. Visualisation Tabs
-
-| Tab | Description |
-|-----|-------------|
-| **3D Model** | View the extracted 3D surface mesh with full rotation, pan, and zoom |
-| **3D Heatmap** | Surface colour-coded by roughness on a fixed 0–25 µm scale |
-| **Statistics** | Histogram of roughness distribution with Ra, Rq, Rmax reference lines |
-| **Profile** | Roughness along principal duct axis showing local Ra and Rq variation |
-| **Heightmaps** | Orthogonal depth projections (XY, XZ, YZ) with height encoded by colour |
-
----
-
-### 8. ROI Selection Tools
-
-| Tool | Icon | Usage |
-|------|------|-------|
-| **Paint** | ● | Click and drag on the surface (adjustable brush size XS-XL) |
-| **Eraser** | ✂ | Click and drag to remove from selection |
-| **Rectangle** | ▭ | Click two opposite corners directly on the surface |
-| **Polygon** | ⬠ | Click multiple points, then press "Finish Shape" to close |
-| **Circle** | ◯ | Click centre, then click a point on the desired edge to set radius |
-
----
-
-### 9. Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| "Label not found" | Check available labels in the NRRD file and adjust the Segment label setting |
-| ROI selection too small | Select a wider area; minimum 4 triangles required |
-| No file loaded | Click "+ Add .seg.nrrd File" to select a file |
-| Slow processing | Reduce smoothing iterations or check voxel size |
-
-
-## Authors
-
-Hafizur Rahman Chowdhury — Tampere University
-Supervisor: Prof. Jari Hyttinen
-Co-Supervisors: Aino Reunamo, Reea Ahola
-Examiners: Markus Hannula, Prof. Jari Hyttinen
-Clinical Collaborator: Lasse Nieminen (Tampere University Hospital / FIMLAB)
-
-This work was carried out as a joint project between the Computational Biophysics and Imaging Group at Tampere University and Tampere University Hospital (TAUH).
-
-## License
-
-This software is provided for research purposes. Please cite appropriately if used in publications.
+This project is for educational and research purposes only. It is not a medical device and must not be used for clinical diagnosis, treatment, or patient care decisions. Always validate results with qualified professionals and appropriate clinical tools.
